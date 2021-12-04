@@ -12,10 +12,11 @@ Crear un dado digital aleatorio.
 * Cables
 
 # 3. Montaje
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/DadoDigital/general.jpeg)
 # 4. Código Arduino
 
 # 5. Ejemplo de Funcionamiento
-![]()
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/DadoDigital/Funcionamiento.gif?raw=true)
 
 
 
