@@ -21,8 +21,12 @@ A continuación he procedido a hacer las conexiones del botón. Es sencillo. Una
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/DadoDigital/general.jpeg)
 En cuánto al display de 7 segmentos, el que se ha usado es de cátodo simple, si fuera de ánodo simple, habría que conectar de otra manera.
-En la imagen podemos ver los pines qué es cada pin en el display. 
-![]()
+En la imagen podemos ver los pines qué es cada pin en el display.
+
+ 
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/DadoDigital/display-7-segmentos-led-azul-catodo-comun-14mm-056-pulgadas.jpeg?raw=true)
+
+
 La conexión que nosotros hemos hecho en orden:
 
 * Pin 1 del Display -> Pin 7 de la placa
@@ -181,9 +185,16 @@ void loop() {
 }
 ```
 Una vez está el código escrito, Verificar/Compilar, si no tenemos errores, conectamos la placa al pc, y una vez que la detecte, subimos el código a está.
+
+
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/DadoDigital/Captura%20de%20pantalla%202021-12-05%20a%20las%2013.36.52.png?raw=true)
+
+
 Y ¡voilá! ¡¡Ya tenemos nuestro dado digital!!
 
 # 5. Ejemplo de Funcionamiento
+Aquí podemos ver cómo funciona. Si pulsamos el botón, cada vez muestra un numero distinto el display.
+
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/DadoDigital/Funcionamiento.gif?raw=true)
 
 
