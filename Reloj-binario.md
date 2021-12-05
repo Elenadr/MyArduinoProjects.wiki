@@ -37,7 +37,8 @@ Luego tendremos los leds:
 |3 rojo|ON
 |4 rojo|OFF
 |5 rojo|ON
-|6 rojo|ON
+|6 rojo|ON|
+
 Otro ejemplo en imagen y el proceso a la inversa como a través de los leds sacamos la hora:
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/reloj_binario/IMG_20211205_192444.jpg?raw=true)
 # Material necesario
