@@ -1,3 +1,16 @@
+# Índice de contenidos 
+* [1. Objetivo](#objetivo)  
+* [2. Material necesario](#material-necesario)  
+* [3. Montaje](#montaje)  
+* [4. Código arduino](#código-arduino)  
+* [5. Ejemplo de funcionamiento](#ejemplo-de-funcionamiento)  
+* [Autor](#autor)
+* [Páginas de interés](#páginas-de-interés)  
+* [Licencia](#licencia)
+* [Autor](#autor)
+* [Páginas de interés](#páginas-de-interés)  
+* [Licencia](#licencia)
+
 # 1. Objetivo
 Crear un dado digital.
 
@@ -198,4 +211,12 @@ Aquí podemos ver cómo funciona. Si pulsamos el botón, cada vez muestra un num
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/DadoDigital/Funcionamiento.gif?raw=true)
 
 
+# Autor
+* [Elena María del Río](https://github.com/Elenadr)
+# Páginas de interés
+* [Programar fácil](https://programarfacil.com/categoria/blog/)
+* [Display](https://www.electrontools.com/Home/WP/display-7-segmentos/)
+* [Arduino](https://www.arduino.cc/)
+# Licencia
+<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Licencia de Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></a><br />Este obra está bajo una <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">licencia de Creative Commons Reconocimiento-CompartirIgual 4.0 Internacional</a>.  
 
