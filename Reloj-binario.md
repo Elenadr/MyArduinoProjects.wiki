@@ -19,21 +19,25 @@ Se iluminaran los leds que conformen la hora, es decir, imaginemos que son las 0
 
 00101 : 011011 : 111011
 Luego tendremos los leds:
-|Led|--|
+|Led|Estado|
 |--|--|
-|1 verde|
-|2 verde|
-|3 verde|
-|4 verde|
-|5 verde|
-|1 azul|
-|2 azul|
-|3 azul|
-|4 azul|
-|5 azul|
-|6 azul|
-|1 rojo|
-|1 rojo|
+|1 verde|OFF|
+|2 verde|OFF
+|3 verde|ON
+|4 verde|OFF
+|5 verde|ON
+|1 azul|OFF
+|2 azul|ON
+|3 azul|ON
+|4 azul|OFF
+|5 azul|ON
+|6 azul|ON
+|1 rojo|ON
+|2 rojo|ON
+|3 rojo|ON
+|4 rojo|OFF
+|5 rojo|ON
+|6 rojo|ON
 # Material necesario
 * Ordenador
 * Protoboard
