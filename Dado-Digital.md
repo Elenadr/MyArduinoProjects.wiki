@@ -1,9 +1,9 @@
 # Índice de contenidos 
-* [1. Objetivo](#objetivo)  
-* [2. Material necesario](#material-necesario)  
-* [3. Montaje](#montaje)  
-* [4. Código arduino](#código-arduino)  
-* [5. Ejemplo de funcionamiento](#ejemplo-de-funcionamiento)  
+* [Objetivo](#objetivo)  
+* [Material necesario](#material-necesario)  
+* [Montaje](#montaje)  
+* [Código arduino](#código-arduino)  
+* [Ejemplo de funcionamiento](#ejemplo-de-funcionamiento)  
 * [Autor](#autor)
 * [Páginas de interés](#páginas-de-interés)  
 * [Licencia](#licencia)
@@ -11,12 +11,12 @@
 * [Páginas de interés](#páginas-de-interés)  
 * [Licencia](#licencia)
 
-# 1. Objetivo
+# Objetivo
 Crear un dado digital.
 
 Con un display de 7 segmentos y un botón, conseguir, que cada vez que se pulse el botón salga un número aleatorio por el display del 1 al 6.
 
-# 2. Material necesario
+# Material necesario
 * Ordenador
 * Protoboard
 * Display de 7 segmentos (el mío es de cátodo simple)
@@ -26,7 +26,7 @@ Con un display de 7 segmentos y un botón, conseguir, que cada vez que se pulse 
 * 1 Resistencia 10 kΩ
 * Cables
 
-# 3. Montaje
+# Montaje
 El montaje general se puede ver en la imagen superior, aunque como puede que no se entienda exactamente, lo voy a especificar a continuación.
 Lo primero que yo he hecho es conectar la tierra y la corriente. LLevando en la placa arduino, un cable rojo, desde 5V hasta la línea positiva de la protoboard.
 Por otra parte, un cable negro desde el pin GND en la placa, que es la tierra o la masa, hasta la línea negativa de la protoboard.
@@ -55,7 +55,7 @@ La conexión que nosotros hemos hecho en orden:
 
 Con estas conexiones hechas, ya tenemos todo listo en hardware para que funcione nuestro dado digital, ahora vamos al software.
 
-# 4. Código Arduino
+# Código Arduino
 Lo primero que hay que saber, ya que es relevante para mostrar los números correctamente es que se trata de un display de cátodo simple.
 La siguiente tabla muestra los números para este tipo de display.
 |Número|a|b|c|d|e|f|g|
@@ -140,7 +140,7 @@ void loop() {
 ¡Y ya está! Cómo ves el código es super sencillo, aunque como todo en programación hay infinitas maneras de hacerlo, está es una que funciona.
 
 A continuación el código completo.
-```swift
+```c++
 // Constantes pines
 #define PULSADOR 2
  
@@ -205,7 +205,7 @@ Una vez está el código escrito, Verificar/Compilar, si no tenemos errores, con
 
 Y ¡voilá! ¡¡Ya tenemos nuestro dado digital!!
 
-# 5. Ejemplo de Funcionamiento
+# Ejemplo de Funcionamiento
 Aquí podemos ver cómo funciona. Si pulsamos el botón, cada vez muestra un numero distinto el display.
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/DadoDigital/Funcionamiento.gif?raw=true)
