@@ -14,8 +14,26 @@
 # Objetivo
 Crear un dado digital.
 
-Con un display de 7 segmentos y un botón, conseguir, que cada vez que se pulse el botón salga un número aleatorio por el display del 1 al 6.
+Hacer un reloj, que muestre la hora, los minutos y los segundos, en números binarios, A TRAVÉS DE LED.
+Se iluminaran los leds que conformen la hora, es decir, imaginemos que son las 05:27:59, lo pasamos a binario
 
+00101 : 011011 : 111011
+Luego tendremos los leds:
+|Led|--|
+|--|--|
+|1 verde|
+|2 verde|
+|3 verde|
+|4 verde|
+|5 verde|
+|1 azul|
+|2 azul|
+|3 azul|
+|4 azul|
+|5 azul|
+|6 azul|
+|1 rojo|
+|1 rojo|
 # Material necesario
 * Ordenador
 * Protoboard
