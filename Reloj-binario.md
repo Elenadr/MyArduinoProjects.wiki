@@ -12,7 +12,7 @@
 * [Licencia](#licencia)
 
 # Objetivo
-Crear un dado digital.
+Crear un RELOJ BINARIO.
 
 Hacer un reloj, que muestre la hora, los minutos y los segundos, en números binarios, A TRAVÉS DE LED.
 Se iluminaran los leds que conformen la hora, es decir, imaginemos que son las 05:27:59, lo pasamos a binario
@@ -38,6 +38,8 @@ Luego tendremos los leds:
 |4 rojo|OFF
 |5 rojo|ON
 |6 rojo|ON
+Otro ejemplo en imagen y el proceso a la inversa como a través de los leds sacamos la hora:
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/reloj_binario/IMG_20211205_192444.jpg?raw=true)
 # Material necesario
 * Ordenador
 * Protoboard
@@ -50,6 +52,7 @@ Luego tendremos los leds:
 
 # Montaje
 El montaje general se puede ver en la imagen inferior, aunque como puede que no se entienda exactamente, lo voy a especificar a continuación.
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/reloj_binario/IMG_20211205_192537.jpg?raw=true)
 Lo primero es colocar los leds en la protoboard, procurando que quepan los 17 en una línea.
 Cómo sabemos el cátodo es la pata más corta, y el ánodo la más larga. A los cátodos conectamos la resistencia, y la otra pata de la resistencia la llevamos a la línea negativa de la protoboard, donde con un cable negro, hemos conectado la tierra desde el pin GND de la placa arduino.
 Después y ordenadamente, vaamos conectado cables desde el ánodo de cada led hasta el pin correspondiente.
@@ -249,7 +252,9 @@ Aquí podemos ver cómo funciona. Y cuando te pregunten por la calle:
 - Sí claro, son las 00110 101010 111000 
 😂 😂 😂
 
-![](https://github.com/Elenadr/MyArduinoProjects/blob/main/DadoDigital/Funcionamiento.gif?raw=true)
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/reloj_binario/VID_20211205_192354%20(online-video-cutter.com).gif?raw=true)
+
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/reloj_binario/VID_20211205_192437%20(online-video-cutter.com).gif?raw=true)
 
 # Autor
 * [Elena María del Río](https://github.com/Elenadr)
