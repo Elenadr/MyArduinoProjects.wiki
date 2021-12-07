@@ -26,7 +26,7 @@ Crear una lámpara que se encienda al detectar movimiento y cambie los colores, 
 
 # Montaje
 El montaje general se puede ver en la imagen inferior, aunque como puede que no se entienda exactamente, lo voy a especificar a continuación.
-![](https://github.com/Elenadr/MyArduinoProjects/blob/main/reloj_binario/IMG_20211205_192537.jpg?raw=true)
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/La%CC%81mapara_ambi/WhatsApp%20Image%202021-12-07%20at%2023.56.34.jpeg?raw=true)
 Lo primero es colocar enn la placa el led RGB. L a pata m´sa larga es el cátodo, la pinchamos directamente en tierra. Las otras tres patas las conectamos con un, tres resistencias, una en cada pata de 320 ohmnios y a continuación, un cable rojo, otro verde y otro azul desde la resistencia hasta los pines del arduino, 9, 10 y 11 respectivamente. Ya tenemos el led RGB conectadpo.
 Por otro lado, conectamos la fotoresistencia. Una de las patas la conectamos a tierra, y en la otra conectamos un cable que llevamos hasta A0 y una resistencia de 100k. Desde la pata de la resistencia que queda libre, llevamos un cable hasta los 5v de la placa arduino.
 Ya tenemos todo para triunfar.
@@ -85,9 +85,7 @@ Una vez está el código escrito, Verificar/Compilar, si no tenemos errores, con
 # Ejemplo de Funcionamiento
 Aquí podemos ver cómo funciona.
 
-![](https://github.com/Elenadr/MyArduinoProjects/blob/main/reloj_binario/VID_20211205_192354%20(online-video-cutter.com).gif?raw=true)
-
-![](https://github.com/Elenadr/MyArduinoProjects/blob/main/reloj_binario/VID_20211205_192437%20(online-video-cutter.com).gif?raw=true)
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/La%CC%81mapara_ambi/WhatsApp%20Video%202021-12-07%20at%2023.55.37%20(online-video-cutter.com).gif?raw=true)
 
 # Autor
 * [Elena María del Río](https://github.com/Elenadr)
