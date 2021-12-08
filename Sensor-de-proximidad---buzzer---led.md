@@ -224,7 +224,8 @@ Pero funciona, ahora analizaremos.
 Aquí podemos ver cómo funciona. Aunque en el gif solo vemos el led parpadear.
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Video%202021-12-08%20at%2019.36.47.gif?raw=true)
 
-Cómo el funcionamiento de este proyecto hay que apreciarlo con sonido, te pongo el enlace a ![youtube](https://youtu.be/xtdYLJcDlGM), donde se encuentra colgado en oculto.
+Cómo el funcionamiento de este proyecto hay que apreciarlo con sonido, te pongo el enlace a [youtube](https://youtu.be/xtdYLJcDlGM), donde se encuentra colgado en oculto.
+[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Image%202021-12-08%20at%2019.36.46.jpeg?raw=true)](https://youtu.be/xtdYLJcDlGM)
 
 
 # Autor
