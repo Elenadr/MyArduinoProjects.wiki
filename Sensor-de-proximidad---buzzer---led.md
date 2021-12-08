@@ -26,206 +26,559 @@ Crear un sistema que se despierte con el movimiento. Cuando lo detecte, se activ
 
 # Montaje
 El montaje general se puede ver en la imagen inferior, aunque como puede que no se entienda exactamente, lo voy a especificar a continuación.
-![](https://github.com/Elenadr/MyArduinoProjects/blob/main/reloj_binario/IMG_20211205_192537.jpg?raw=true)
-Lo primero es colocar los leds en la protoboard, procurando que quepan los 17 en una línea.
-Cómo sabemos el cátodo es la pata más corta, y el ánodo la más larga. A los cátodos conectamos la resistencia, y la otra pata de la resistencia la llevamos a la línea negativa de la protoboard, donde con un cable negro, hemos conectado la tierra desde el pin GND de la placa arduino.
-Después y ordenadamente, vaamos conectado cables desde el ánodo de cada led hasta el pin correspondiente.
-En mi caso:
-* Segundos de nuestro reloj -> Leds rojos -> Pines del 2 al 7.
-* Minutos de nuestro reloj -> Leds azules -> Pines del 8 al 13.
-* Horas de nuestro reloj -> Led verdes -> Pines del A0 al A4.
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Image%202021-12-08%20at%2019.36.46.jpeg?raw=true)
 
-Con estas conexiones hechas, ya tenemos todo listo en hardware para que funcione nuestro reloj binario, ahora vamos al software.
+1. Conectamos el **sensor**:
+* La para Ground la llevamos a tierra. 
+* La pata VCC la conectamos a 5V. 
+* La pata Trig al pin 10. 
+* La pata Echo al pin 10.
+
+2. Conectamos el **buzzer**:
+* La pata positiva a tierra
+* La otra pata al pin 7.
+
+3. Conectamos el **led**:
+* La para corta a una resistencia, y la otra pata de la resistencia a tierra.
+* La otra pata al pin 13.
+¡Hardware listo!
 
 # Código Arduino
-Lo primero que hay que saber, es el número de leds que necesitamos. En el montaje del hardware ya lo hemos adelantado, pero es importante saber por qué.
-Para la hora necesitamos 5 leds, si lo pensamos en el día hay un máximo 24 horas. Esto es que representa las horas desde la 00 hasta la 23. Luego el número máximo que representamos es el 23, vamos a pasar el 23 a binario.
-El número 23 en binario es, 10111, luego cómo máximo necesitamos 5 dígitos para representarlo. Por eso los 5 leds.
-El caso de minutos y segundos es análogo. Podemos tener de 0 a 59, que son un máximo de 60 segundos o minutos.
-El número 59 en binario es el 111011. Luego necesitamos un máximo de 6 espacios, es decir leds para representar los minutos y/ o segundos.
-
-Vamos a empezar con el código, como siempre definimos las constantes. segs, mins y hours, definen los pines donde hemos conectado los leds correspondientes a cada cosa. Es importante respetar el orden porque si no la hora que transmitimos no es la que leemos.
-Las constantes segsElemens, minElements y hoursElements, se calculan con la función de arduino size of, y es para saber el número de elementos que tenemos en cada constante y más abajo poder recorrer el bucle para configurar como salidas.
-Y por último las otras constantes, segundos, minutos, y horas son para almacenar la hora actual e ir actualizando.
-
-```c++
-//Definimos ctes
-int segs[] = {2, 3, 4, 5, 6, 7};
-int mins[] = {8, 9, 10, 11, 12, 13};
-int hours[] = {A0, A1, A2, A3, A4};
-int segsElements =  sizeof(segs) / 2;
-int minsElements =  sizeof(mins) / 2;
-int hoursElements =  sizeof(hours) / 2;
-
-int segundos = 0;
-int minutos = 9;
-int horas = 19;
+Vamos a empezar con el código.
+Primero creamos un archivo pitches.h, donde incluimos las notas musicales
+```javascript
+#define NOTE_B0  31
+#define NOTE_C1  33
+#define NOTE_CS1 35
+#define NOTE_D1  37
+#define NOTE_DS1 39
+#define NOTE_E1  41
+#define NOTE_F1  44
+#define NOTE_FS1 46
+#define NOTE_G1  49
+#define NOTE_GS1 52
+#define NOTE_A1  55
+#define NOTE_AS1 58
+#define NOTE_B1  62
+#define NOTE_C2  65
+#define NOTE_CS2 69
+#define NOTE_D2  73
+#define NOTE_DS2 78
+#define NOTE_E2  82
+#define NOTE_F2  87
+#define NOTE_FS2 93
+#define NOTE_G2  98
+#define NOTE_GS2 104
+#define NOTE_A2  110
+#define NOTE_AS2 117
+#define NOTE_B2  123
+#define NOTE_C3  131
+#define NOTE_CS3 139
+#define NOTE_D3  147
+#define NOTE_DS3 156
+#define NOTE_E3  165
+#define NOTE_F3  175
+#define NOTE_FS3 185
+#define NOTE_G3  196
+#define NOTE_GS3 208
+#define NOTE_A3  220
+#define NOTE_AS3 233
+#define NOTE_B3  247
+#define NOTE_C4  262
+#define NOTE_CS4 277
+#define NOTE_D4  294
+#define NOTE_DS4 311
+#define NOTE_E4  330
+#define NOTE_F4  349
+#define NOTE_FS4 370
+#define NOTE_G4  392
+#define NOTE_GS4 415
+#define NOTE_A4  440
+#define NOTE_AS4 466
+#define NOTE_B4  494
+#define NOTE_C5  523
+#define NOTE_CS5 554
+#define NOTE_D5  587
+#define NOTE_DS5 622
+#define NOTE_E5  659
+#define NOTE_F5  698
+#define NOTE_FS5 740
+#define NOTE_G5  784
+#define NOTE_GS5 831
+#define NOTE_A5  880
+#define NOTE_AS5 932
+#define NOTE_B5  988
+#define NOTE_C6  1047
+#define NOTE_CS6 1109
+#define NOTE_D6  1175
+#define NOTE_DS6 1245
+#define NOTE_E6  1319
+#define NOTE_F6  1397
+#define NOTE_FS6 1480
+#define NOTE_G6  1568
+#define NOTE_GS6 1661
+#define NOTE_A6  1760
+#define NOTE_AS6 1865
+#define NOTE_B6  1976
+#define NOTE_C7  2093
+#define NOTE_CS7 2217
+#define NOTE_D7  2349
+#define NOTE_DS7 2489
+#define NOTE_E7  2637
+#define NOTE_F7  2794
+#define NOTE_FS7 2960
+#define NOTE_G7  3136
+#define NOTE_GS7 3322
+#define NOTE_A7  3520
+#define NOTE_AS7 3729
+#define NOTE_B7  3951
+#define NOTE_C8  4186
+#define NOTE_CS8 4435
+#define NOTE_D8  4699
+#define NOTE_DS8 4978
 ```
-Definimos el void setup(), donde sencillamente vamos a recorrer un bucle para horas, otro para minutos y otro para segundos, y así definimos todos los pines como pines de salida.
+En el archivo principal, incluimos pitches, y definimos las constantes, donde estan los pines:
 
 ```c++
-  for (int i = 0; i < segsElements; i++)
-  {
-    pinMode(segs[i], OUTPUT);
-  }
-  for (int i = 0; i < minsElements; i++)
-  {
-    pinMode(mins[i], OUTPUT);
-  }
-    for (int i = 0; i < hoursElements; i++)
-  {
-    pinMode(hours[i], OUTPUT);
-  }
+#include "pitches.h"
+
+#define melodyPin 7
+int const trigPin = 11; //sensor
+int const echoPin = 10; //sensor
+int const buzzPin = 7;  //buzzer
+int const led = 13;     // led
+// Jingle Bells
+
+int melody[] = {
+  NOTE_E5, NOTE_E5, NOTE_E5,
+  NOTE_E5, NOTE_E5, NOTE_E5,
+  NOTE_E5, NOTE_G5, NOTE_C5, NOTE_D5,
+  NOTE_E5,
+  NOTE_F5, NOTE_F5, NOTE_F5, NOTE_F5,
+  NOTE_F5, NOTE_E5, NOTE_E5, NOTE_E5, NOTE_E5,
+  NOTE_E5, NOTE_D5, NOTE_D5, NOTE_E5,
+  NOTE_D5, NOTE_G5
+};
+
+int tempo[] = {
+  8, 8, 4,
+  8, 8, 4,
+  8, 8, 8, 8,
+  2,
+  8, 8, 8, 8,
+  8, 8, 8, 16, 16,
+  8, 8, 8, 8,
+  4, 4
+};
+
+// We wish you a merry Christmas
+
+int wish_melody[] = {
+  NOTE_B3, 
+  NOTE_F4, NOTE_F4, NOTE_G4, NOTE_F4, NOTE_E4,
+  NOTE_D4, NOTE_D4, NOTE_D4,
+  NOTE_G4, NOTE_G4, NOTE_A4, NOTE_G4, NOTE_F4,
+  NOTE_E4, NOTE_E4, NOTE_E4,
+  NOTE_A4, NOTE_A4, NOTE_B4, NOTE_A4, NOTE_G4,
+  NOTE_F4, NOTE_D4, NOTE_B3, NOTE_B3,
+  NOTE_D4, NOTE_G4, NOTE_E4,
+  NOTE_F4
+};
+
+int wish_tempo[] = {
+  4,
+  4, 8, 8, 8, 8,
+  4, 4, 4,
+  4, 8, 8, 8, 8,
+  4, 4, 4,
+  4, 8, 8, 8, 8,
+  4, 4, 8, 8,
+  4, 4, 4,
+  2
+};
+
+// Santa Claus is coming to town
+
+int santa_melody[] = {
+  NOTE_G4,
+  NOTE_E4, NOTE_F4, NOTE_G4, NOTE_G4, NOTE_G4,
+  NOTE_A4, NOTE_B4, NOTE_C5, NOTE_C5, NOTE_C5,
+  NOTE_E4, NOTE_F4, NOTE_G4, NOTE_G4, NOTE_G4,
+  NOTE_A4, NOTE_G4, NOTE_F4, NOTE_F4,
+  NOTE_E4, NOTE_G4, NOTE_C4, NOTE_E4,
+  NOTE_D4, NOTE_F4, NOTE_B3,
+  NOTE_C4
+};
+
+int santa_tempo[] = {
+  8,
+  8, 8, 4, 4, 4,
+  8, 8, 4, 4, 4,
+  8, 8, 4, 4, 4,
+  8, 8, 4, 2,
+  4, 4, 4, 4,
+  4, 2, 4,
+  1
+};
 ```
-Vamos con la chicha en el void loop()
-Si los segundos son más de 59, ponemos los segundos a 0, incrementamos los minutos.
-Anidamos un if, dónde comprobamos si los minutos son más que 59, en ese caso ponemos minutos a 0 e incrementamos a 1 la hora. Después anidamos un último if en el que se comprueba si las horas son mayores que 23, en cuyo caso ponemos las horas a cero y no incrementamos nada más por que no tenemos súper horas ;)
+Definimos echoPin de entrada, trigger, buzzer y led de salidas en el void setup()
+
 ```c++
-void loop() {
-  // put your main code here, to run repeatedly:
-  segundos++;
-  if (segundos > 59){
-    segundos = 0;
-    minutos++;
-    if (minutos > 59){
-      minutos = 0;
-      horas++;
-      if (horas > 23){
-        horas = 0;
-      }
-     } 
+void setup(void) {
+  pinMode(buzzPin, OUTPUT); 
+  pinMode(led, OUTPUT); 
+  pinMode(trigPin, OUTPUT); 
+  pinMode(echoPin, INPUT); 
+}
+```
+Definimos el void loop(), donde repetimos el bucle. En funcion de la distancia a la que detecte el movimiento suena una canción u otra. Las canciones las hemos hecho a parte, y llamado en el loop.
+
+```c++
+  int duration, distance;
+// Output pulse with 1ms width on trigPin
+digitalWrite(trigPin, HIGH);
+delay(1);
+digitalWrite(trigPin, LOW);
+// Measure the pulse input in echo pin
+duration = pulseIn(echoPin, HIGH);
+// Distance is half the duration devided by 29.1 (from datasheet)
+distance = (duration/2) / 29.1;
+// if distance less than 0.5 meter and more than 0 (0 or less means over range)
+if (distance <= 20 && distance >= 0) {
+ digitalWrite(buzzPin, HIGH);
+ sing(1);
+}else if  (distance <= 50 ){ 
+ sing(2); 
+}else if(distance <= 80 ){
+  sing(3);
+} else {
+// Don't buzz
+digitalWrite(buzzPin, LOW);
+}
+// Waiting 60 ms won't hurt any one
+delay(60);
+
+```
+
+```c++
+void sing(int s) {
+  // iterate over the notes of the melody:
+  song = s;
+  if (song == 3) {
+    Serial.println(" 'We wish you a Merry Christmas'");
+    int size = sizeof(wish_melody) / sizeof(int);
+    for (int thisNote = 0; thisNote < size; thisNote++) {
+
+      // to calculate the note duration, take one second
+      // divided by the note type.
+      //e.g. quarter note = 1000 / 4, eighth note = 1000/8, etc.
+      int noteDuration = 1000 / wish_tempo[thisNote];
+
+      buzz(melodyPin, wish_melody[thisNote], noteDuration);
+
+      // to distinguish the notes, set a minimum time between them.
+      // the note's duration + 30% seems to work well:
+      int pauseBetweenNotes = noteDuration * 1.30;
+      delay(pauseBetweenNotes);
+
+      // stop the tone playing:
+      buzz(melodyPin, 0, noteDuration);
+
     }
- //Serial.println((char) seconds);
-    Serial.print("Hours: ");
-    Serial.print(horas);
-    Serial.print(" Minutes: ");
-    Serial.print(minutos);
-    Serial.print(" Seconds: ");
-    Serial.println(segundos);
-    DisplaySegundos();
-    DisplayMinutos();
-    DisplayHoras();
-    delay(1000);
+  } else if (song == 2) {
+    Serial.println(" 'Santa Claus is coming to town'");
+    int size = sizeof(santa_melody) / sizeof(int);
+    for (int thisNote = 0; thisNote < size; thisNote++) {
+
+      // to calculate the note duration, take one second
+      // divided by the note type.
+      //e.g. quarter note = 1000 / 4, eighth note = 1000/8, etc.
+      int noteDuration = 900 / santa_tempo[thisNote];
+
+      buzz(melodyPin, santa_melody[thisNote], noteDuration);
+
+      // to distinguish the notes, set a minimum time between them.
+      // the note's duration + 30% seems to work well:
+      int pauseBetweenNotes = noteDuration * 1.30;
+      delay(pauseBetweenNotes);
+
+      // stop the tone playing:
+      buzz(melodyPin, 0, noteDuration);
+
+    }
+  } else {
+
+    Serial.println(" 'Jingle Bells'");
+    int size = sizeof(melody) / sizeof(int);
+    for (int thisNote = 0; thisNote < size; thisNote++) {
+digitalWrite(led, HIGH);
+digitalWrite(led, LOW);
+
+      // to calculate the note duration, take one second
+      // divided by the note type.
+      //e.g. quarter note = 1000 / 4, eighth note = 1000/8, etc.
+      int noteDuration = 1000 / tempo[thisNote];
+
+      buzz(melodyPin, melody[thisNote], noteDuration);
+
+      // to distinguish the notes, set a minimum time between them.
+      // the note's duration + 30% seems to work well:
+      int pauseBetweenNotes = noteDuration * 1.30;
+      delay(pauseBetweenNotes);
+
+      // stop the tone playing:
+      buzz(melodyPin, 0, noteDuration);
+
+    }
+  }
+}
+
+void buzz(int targetPin, long frequency, long length) {
+  digitalWrite(led, HIGH);
+  long delayValue = 1000000 / frequency / 2; // calculate the delay value between transitions
+  //// 1 second's worth of microseconds, divided by the frequency, then split in half since
+  //// there are two phases to each cycle
+  long numCycles = frequency * length / 1000; // calculate the number of cycles for proper timing
+  //// multiply frequency, which is really cycles per second, by the number of seconds to
+  //// get the total number of cycles to produce
+  for (long i = 0; i < numCycles; i++) { // for the calculated length of time...
+    digitalWrite(targetPin, HIGH); // write the buzzer pin high to push out the diaphram
+    delayMicroseconds(delayValue); // wait for the calculated delay value
+    digitalWrite(targetPin, LOW); // write the buzzer pin low to pull back the diaphram
+    delayMicroseconds(delayValue); // wait again or the calculated delay value
+  }
+  digitalWrite(led, LOW);
+
+}
 }
 ```
-But wait... Falta algo, si miramos, hemos creado unas funciones fuera de void loop, y las hemos llamado al final de está. Son displaySeconds, displayMinutes, displayHours. Y con estos nombres, podemos imaginar lo que hacemos dentro de ellas. Actualizar el valor de los bits correspondientes a cada cosa, y mostrarlos. Recorremos un bucle for para ir pasando por cada uno de los leds y encender o apagar según el número que queramos reprensentar.
+Aquí te dejo todo el código.
 ```c++
 
-void DisplaySegundos() {
-  for (int i = 0; i<segsElements; i++)
-  {
-    int currentSecond = bitRead(segundos, i);
-    digitalWrite(segs[i], currentSecond);
-  }
-}
-void DisplayMinutos() {
-  for (int i = 0; i<minsElements; i++)
-  {
-    int currentMinute = bitRead(minutos, i);
-    digitalWrite(mins[i], currentMinute);
-  }
-}
-void DisplayHoras() {
-  for (int i = 0; i<hoursElements; i++)
-  {
-    int currentHour = bitRead(horas, i);
-    digitalWrite(hours[i], currentHour);
-  }
-}
-```
+#include "pitches.h"
 
-¡Y ya está! Cómo ves el código es  sencillo, aunque como todo en programación hay infinitas maneras de hacerlo, está es una que funciona. En el futuro me gustaría mejorarlo para que mostrase la hora actual en vez de tener que inicializar con una aleatoria.
+#define melodyPin 7
+int const trigPin = 11;
+int const echoPin = 10;
+int const buzzPin = 7;
+int const led = 13;
+// Jingle Bells
 
-A continuación el código completo.
-```c++
-//Definimos ctes
-int segs[] = {2, 3, 4, 5, 6, 7};
-int mins[] = {8, 9, 10, 11, 12, 13};
-int hours[] = {A0, A1, A2, A3, A4};
-int segsElements =  sizeof(segs) / 2;
-int minsElements =  sizeof(mins) / 2;
-int hoursElements =  sizeof(hours) / 2;
+int melody[] = {
+  NOTE_E5, NOTE_E5, NOTE_E5,
+  NOTE_E5, NOTE_E5, NOTE_E5,
+  NOTE_E5, NOTE_G5, NOTE_C5, NOTE_D5,
+  NOTE_E5,
+  NOTE_F5, NOTE_F5, NOTE_F5, NOTE_F5,
+  NOTE_F5, NOTE_E5, NOTE_E5, NOTE_E5, NOTE_E5,
+  NOTE_E5, NOTE_D5, NOTE_D5, NOTE_E5,
+  NOTE_D5, NOTE_G5
+};
 
-int segundos = 0;
-int minutos = 59;
-int horas = 19;
-//Vamos a definir los leds, como salidas
-void setup() {
-  // put your setup code here, to run once:
-  for (int i = 0; i < segsElements; i++)
-  {
-    pinMode(segs[i], OUTPUT);
-  }
-  for (int i = 0; i < minsElements; i++)
-  {
-    pinMode(mins[i], OUTPUT);
-  }
-    for (int i = 0; i < hoursElements; i++)
-  {
-    pinMode(hours[i], OUTPUT);
-  }
+int tempo[] = {
+  8, 8, 4,
+  8, 8, 4,
+  8, 8, 8, 8,
+  2,
+  8, 8, 8, 8,
+  8, 8, 8, 16, 16,
+  8, 8, 8, 8,
+  4, 4
+};
+
+// We wish you a merry Christmas
+
+int wish_melody[] = {
+  NOTE_B3, 
+  NOTE_F4, NOTE_F4, NOTE_G4, NOTE_F4, NOTE_E4,
+  NOTE_D4, NOTE_D4, NOTE_D4,
+  NOTE_G4, NOTE_G4, NOTE_A4, NOTE_G4, NOTE_F4,
+  NOTE_E4, NOTE_E4, NOTE_E4,
+  NOTE_A4, NOTE_A4, NOTE_B4, NOTE_A4, NOTE_G4,
+  NOTE_F4, NOTE_D4, NOTE_B3, NOTE_B3,
+  NOTE_D4, NOTE_G4, NOTE_E4,
+  NOTE_F4
+};
+
+int wish_tempo[] = {
+  4,
+  4, 8, 8, 8, 8,
+  4, 4, 4,
+  4, 8, 8, 8, 8,
+  4, 4, 4,
+  4, 8, 8, 8, 8,
+  4, 4, 8, 8,
+  4, 4, 4,
+  2
+};
+
+// Santa Claus is coming to town
+
+int santa_melody[] = {
+  NOTE_G4,
+  NOTE_E4, NOTE_F4, NOTE_G4, NOTE_G4, NOTE_G4,
+  NOTE_A4, NOTE_B4, NOTE_C5, NOTE_C5, NOTE_C5,
+  NOTE_E4, NOTE_F4, NOTE_G4, NOTE_G4, NOTE_G4,
+  NOTE_A4, NOTE_G4, NOTE_F4, NOTE_F4,
+  NOTE_E4, NOTE_G4, NOTE_C4, NOTE_E4,
+  NOTE_D4, NOTE_F4, NOTE_B3,
+  NOTE_C4
+};
+
+int santa_tempo[] = {
+  8,
+  8, 8, 4, 4, 4,
+  8, 8, 4, 4, 4,
+  8, 8, 4, 4, 4,
+  8, 8, 4, 2,
+  4, 4, 4, 4,
+  4, 2, 4,
+  1
+};
+
+int switchOne = 0;
+int switchTwo = 0;
+int switchThree = 0;
+
+void setup(void) {
+  pinMode(buzzPin, OUTPUT); // Buzzer
+  pinMode(led, OUTPUT); // Led indicator when singing a note
+  pinMode(trigPin, OUTPUT); // trig pin will have pulses output
+pinMode(echoPin, INPUT); // echo pin should be input to get pulse width
+
+
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-  segundos++;
-  if (segundos > 59){
-    segundos = 0;
-    minutos++;
-    if (minutos > 59){
-      minutos = 0;
-      horas++;
-      if (horas > 24){
-        horas = 0;
-      }
-     } 
+  int duration, distance;
+// Output pulse with 1ms width on trigPin
+digitalWrite(trigPin, HIGH);
+delay(1);
+digitalWrite(trigPin, LOW);
+// Measure the pulse input in echo pin
+duration = pulseIn(echoPin, HIGH);
+// Distance is half the duration devided by 29.1 (from datasheet)
+distance = (duration/2) / 29.1;
+// if distance less than 0.5 meter and more than 0 (0 or less means over range)
+if (distance <= 20 && distance >= 0) {
+ digitalWrite(buzzPin, HIGH);
+ sing(1);
+}else if  (distance <= 50 ){ 
+ sing(2); 
+}else if(distance <= 80 ){
+  sing(3);
+} else {
+// Don't buzz
+digitalWrite(buzzPin, LOW);
+}
+// Waiting 60 ms won't hurt any one
+delay(60);
+
+}
+
+int song = 0;
+
+void sing(int s) {
+  // iterate over the notes of the melody:
+  song = s;
+  if (song == 3) {
+    Serial.println(" 'We wish you a Merry Christmas'");
+    int size = sizeof(wish_melody) / sizeof(int);
+    for (int thisNote = 0; thisNote < size; thisNote++) {
+
+      // to calculate the note duration, take one second
+      // divided by the note type.
+      //e.g. quarter note = 1000 / 4, eighth note = 1000/8, etc.
+      int noteDuration = 1000 / wish_tempo[thisNote];
+
+      buzz(melodyPin, wish_melody[thisNote], noteDuration);
+
+      // to distinguish the notes, set a minimum time between them.
+      // the note's duration + 30% seems to work well:
+      int pauseBetweenNotes = noteDuration * 1.30;
+      delay(pauseBetweenNotes);
+
+      // stop the tone playing:
+      buzz(melodyPin, 0, noteDuration);
+
     }
-  //00 00 00
-  //Serial.println((char) seconds);
-    Serial.print("Hours: ");
-    Serial.print(horas);
-    Serial.print(" Minutes: ");
-    Serial.print(minutos);
-    Serial.print(" Seconds: ");
-    Serial.println(segundos);
-    DisplaySegundos();
-    DisplayMinutos();
-    DisplayHoras();
-    delay(1000);
-}
-void DisplaySegundos() {
-  for (int i = 0; i<segsElements; i++)
-  {
-    int currentSecond = bitRead(segundos, i);
-    digitalWrite(segs[i], currentSecond);
+  } else if (song == 2) {
+    Serial.println(" 'Santa Claus is coming to town'");
+    int size = sizeof(santa_melody) / sizeof(int);
+    for (int thisNote = 0; thisNote < size; thisNote++) {
+
+      // to calculate the note duration, take one second
+      // divided by the note type.
+      //e.g. quarter note = 1000 / 4, eighth note = 1000/8, etc.
+      int noteDuration = 900 / santa_tempo[thisNote];
+
+      buzz(melodyPin, santa_melody[thisNote], noteDuration);
+
+      // to distinguish the notes, set a minimum time between them.
+      // the note's duration + 30% seems to work well:
+      int pauseBetweenNotes = noteDuration * 1.30;
+      delay(pauseBetweenNotes);
+
+      // stop the tone playing:
+      buzz(melodyPin, 0, noteDuration);
+
+    }
+  } else {
+
+    Serial.println(" 'Jingle Bells'");
+    int size = sizeof(melody) / sizeof(int);
+    for (int thisNote = 0; thisNote < size; thisNote++) {
+digitalWrite(led, HIGH);
+digitalWrite(led, LOW);
+
+      // to calculate the note duration, take one second
+      // divided by the note type.
+      //e.g. quarter note = 1000 / 4, eighth note = 1000/8, etc.
+      int noteDuration = 1000 / tempo[thisNote];
+
+      buzz(melodyPin, melody[thisNote], noteDuration);
+
+      // to distinguish the notes, set a minimum time between them.
+      // the note's duration + 30% seems to work well:
+      int pauseBetweenNotes = noteDuration * 1.30;
+      delay(pauseBetweenNotes);
+
+      // stop the tone playing:
+      buzz(melodyPin, 0, noteDuration);
+
+    }
   }
 }
-void DisplayMinutos() {
-  for (int i = 0; i<minsElements; i++)
-  {
-    int currentMinute = bitRead(minutos, i);
-    digitalWrite(mins[i], currentMinute);
+
+void buzz(int targetPin, long frequency, long length) {
+  digitalWrite(led, HIGH);
+  long delayValue = 1000000 / frequency / 2; // calculate the delay value between transitions
+  //// 1 second's worth of microseconds, divided by the frequency, then split in half since
+  //// there are two phases to each cycle
+  long numCycles = frequency * length / 1000; // calculate the number of cycles for proper timing
+  //// multiply frequency, which is really cycles per second, by the number of seconds to
+  //// get the total number of cycles to produce
+  for (long i = 0; i < numCycles; i++) { // for the calculated length of time...
+    digitalWrite(targetPin, HIGH); // write the buzzer pin high to push out the diaphram
+    delayMicroseconds(delayValue); // wait for the calculated delay value
+    digitalWrite(targetPin, LOW); // write the buzzer pin low to pull back the diaphram
+    delayMicroseconds(delayValue); // wait again or the calculated delay value
   }
-}
-void DisplayHoras() {
-  for (int i = 0; i<hoursElements; i++)
-  {
-    int currentHour = bitRead(horas, i);
-    digitalWrite(hours[i], currentHour);
-  }
+  digitalWrite(led, LOW);
+
 }
 ```
-Una vez está el código escrito, Verificar/Compilar, si no tenemos errores, conectamos la placa al pc, y una vez que la detecte, subimos el código a esta. Y si todo está bien, algunos leds se iluminaran, y los rojos, que son los de los segundos, no pararan de parapadear secuencialmente, iluminandose para representar los segundos del 0 al 59. Para observar cambios en los minutos hay que mirar más detenidamente. Yen las horas de nuevo el cambio es más lento.
-Pero funciona, ahora analizaremos.
 
-¡¡Ya tenemos nuestro reloj binariooooo!!
+¡Y ya está! Cómo ves el código es  sencillo, aunque como todo en programación hay infinitas maneras de hacerlo, está es una que funciona. 
+
+Una vez está el código escrito, Verificar/Compilar, si no tenemos errores, conectamos la placa al pc, y una vez que la detecte, subimos el código a esta. Y si todo está bien, cuando el sensor se active, sonará un villancico de los tres posibles y parpadeara el led rojo al son de la música.
+
+¡¡Ya tenemos un espectáculo musical navideño...!!
 
 # Ejemplo de Funcionamiento
-Aquí podemos ver cómo funciona. Aunque en el gif solo vemos el led parpadear.
-![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Video%202021-12-08%20at%2019.36.47.gif?raw=true)
+Aquí podemos ver cómo funciona. Aunque en el gif solo vemos el led parpadear si pinchas te llevara al enlace de youtube en oculto donde puedes escuchar los villancicos..
 
-Cómo el funcionamiento de este proyecto hay que apreciarlo con sonido, te pongo el enlace a [youtube](https://youtu.be/xtdYLJcDlGM), donde se encuentra colgado en oculto.
-[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Image%202021-12-08%20at%2019.36.46.jpeg?raw=true)](https://youtu.be/xtdYLJcDlGM)
+[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Video%202021-12-08%20at%2019.36.47.gif?raw=true)](https://youtu.be/xtdYLJcDlGM)
 
 
 # Autor
