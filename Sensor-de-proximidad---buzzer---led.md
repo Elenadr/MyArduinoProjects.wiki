@@ -259,7 +259,7 @@ digitalWrite(buzzPin, LOW);
 delay(60);
 
 ```
-
+Definimos el bucle para recorrer cada canción
 ```c++
 void sing(int s) {
   // iterate over the notes of the melody:
