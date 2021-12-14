@@ -216,7 +216,7 @@ Una vez está el código escrito, Verificar/Compilar, si no tenemos errores, con
 # Ejemplo de Funcionamiento
 Aquí podemos ver cómo funciona.
 
-![]()
+[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Video%202021-12-08%20at%2019.36.47.gif?raw=true)](https://youtu.be/mSPG6uCfqnE)
 
 ![]()
 
