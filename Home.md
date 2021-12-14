@@ -6,4 +6,4 @@ Aquí está el índice de proyectos documentados.
 * [Lámpara RGB](https://github.com/Elenadr/MyArduinoProjects/wiki/L%C3%A1mpara-RGB)
 * [Servo](https://github.com/Elenadr/MyArduinoProjects/wiki/Servomotor)
 * [Sensor-Buzzer-Led](https://github.com/Elenadr/MyArduinoProjects/wiki/Sensor-de-proximidad---buzzer---led)
-* [Christmas Project](https://github.com/Elenadr/MyArduinoProjects/wiki/Christmas-Project!--%F0%9F%8E%81%F0%9F%94%94%F0%9F%8E%84)
+* [Christmas Project](https://github.com/Elenadr/MyArduinoProjects/wiki/Christmas-Project!--%F0%9F%8E%81-%F0%9F%94%94-%F0%9F%8E%84)
