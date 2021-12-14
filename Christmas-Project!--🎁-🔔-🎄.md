@@ -217,9 +217,9 @@ Una vez está el código escrito, Verificar/Compilar, si no tenemos errores, con
 # Ejemplo de Funcionamiento
 Aquí podemos ver cómo funciona.
 
-[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Video%202021-12-08%20at%2019.36.47.gif?raw=true)](https://youtu.be/mSPG6uCfqnE)
+[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220648.jpg?raw=true](https://youtu.be/mSPG6uCfqnE)
 
-![]()
+[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220712.jpg?raw=true](https://youtu.be/mSPG6uCfqnE)
 
 # Autor
 * [Elena María del Río](https://github.com/Elenadr)
