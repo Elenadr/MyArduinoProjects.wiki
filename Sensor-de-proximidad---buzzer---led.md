@@ -576,7 +576,7 @@ Una vez está el código escrito, Verificar/Compilar, si no tenemos errores, con
 ¡¡Ya tenemos un espectáculo musical navideño...!!
 
 # Ejemplo de Funcionamiento
-Aquí podemos ver cómo funciona. Aunque en el gif solo vemos el led parpadear si pinchas te llevara al enlace de youtube en oculto donde puedes escuchar los villancicos..
+Aquí podemos ver cómo funciona. Aunque en el gif solo vemos el led parpadear si pinchas en él, te llevara al enlace de youtube en oculto donde puedes escuchar los villancicos..
 
 [![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Video%202021-12-08%20at%2019.36.47.gif?raw=true)](https://youtu.be/xtdYLJcDlGM)
 
