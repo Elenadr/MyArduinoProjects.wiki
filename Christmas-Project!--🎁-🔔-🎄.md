@@ -39,7 +39,8 @@ Este proyecto tiene luz ambiental. No te cuento más porque, una imagen vale má
 
 # Montaje
 El montaje general se puede ver en la imagen inferior, aunque como puede que no se entienda exactamente, lo voy a especificar a continuación.
-![]()
+
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220636.jpg?raw=true)
 
 Despacito y con buena letra, que es fácil liarla.
 1. Led rojo
