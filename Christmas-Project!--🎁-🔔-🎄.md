@@ -223,7 +223,7 @@ Aquí podemos ver cómo funciona.
 
 [![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220648.jpg?raw=true](https://youtu.be/mSPG6uCfqnE))
 
-[![youtube](](https://youtu.be/mSPG6uCfqnE))
+[explic](https://youtu.be/mSPG6uCfqnE)
 
 # Autor
 * [Elena María del Río](https://github.com/Elenadr)
