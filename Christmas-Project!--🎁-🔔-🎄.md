@@ -40,7 +40,10 @@ Este proyecto tiene luz ambiental. No te cuento más porque, una imagen vale má
 # Montaje
 El montaje general se puede ver en la imagen inferior, aunque como puede que no se entienda exactamente, lo voy a especificar a continuación.
 
-![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220636.jpg?raw=true)
+
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220712.jpg?raw=true)
+
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220718.jpg?raw=true)
 
 Despacito y con buena letra, que es fácil liarla.
 1. Led rojo
@@ -219,7 +222,7 @@ Aquí podemos ver cómo funciona.
 
 [![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220648.jpg?raw=true](https://youtu.be/mSPG6uCfqnE))
 
-[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220712.jpg?raw=true](https://youtu.be/mSPG6uCfqnE))
+[![youtube](](https://youtu.be/mSPG6uCfqnE))
 
 # Autor
 * [Elena María del Río](https://github.com/Elenadr)
