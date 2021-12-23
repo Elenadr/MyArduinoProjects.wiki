@@ -40,27 +40,43 @@ Este proyecto tiene luz ambiental. No te cuento más porque, una imagen vale má
 
 # Montaje
 El montaje general se puede ver en la imagen inferior, aunque como puede que no se entienda exactamente, lo voy a especificar a continuación.
+1. Conexión de los leds y el pulsador.
+* Al cátodo de los 8 leds, (pata más corta), se conecta una resistencia de 330, y la otra pata de la resistencia a tierra.
+* El anódo de cada led se conecta a un pin de la placa mega(Yo he usado estos pines 13,11,10,9,7,6,5,4)
+* A una pata del botón se le conecta una resistencia de 10k, y la otra pata d ela resistencia se conecta a la línea de alimentación.
+* A otra pata del pulsador se conecta un cable negro a tierra.
+* En las misma pata que la resistencia se conecta un cable al pin 12 de la placa mega.
 
-Primero empezamos por lo básico montar el botón y los leds. Yo he usado 8 leds de distintos colores, 8 resistencias de 330, y cables.
-El cátodo de cada led está conectado con una resistencia a tierra. 
-Cada anodo va a un pin de nuestra placa mega. 
-
-En cuanto al pulsador. Se ha conectado un cable directamente a tierra. En otra pata, una resitencia de 10k, hasta la línea de alimentación de la placa, y por último un cable, en la misma para que la resistencia hasta el pin 12 de la placa mega.
 Se puede ver a continuación la conexión.
+
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.20.19.png?raw=true)
 
-En cuando a la conexión del servo, es sencilla. Cable negro a la línea de tierras, cable rojo a la línea de alimentación, cable naranja a un pin d ela placa. En tinkercad está cnectado a otro pin. Pero en mi proyecto lo he conectado al pin 17.
+2. Conexión del servo.
+* Cable negro a la línea de tierras
+* cable rojo a la línea de alimentación
+* cable naranja a un pin d ela placa. 
+_En tinkercad está cnectado a otro pin. Pero en mi proyecto lo he conectado al pin 17._
+
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.27.50.png?raw=true)
 
-Conexión del sensor de movimiento.
+3. Conexión del sensor de movimiento.
 * La pata gnd, la conectamos a la línea de tierra. 
 * La pata Vcc se conecta a la línea de alimentación
 * La pata Trigger al pin 3 de la placa Mega.
 * La pata Echo, al pin 2 de la placa Mega.
+
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.33.07.png?raw=true)
+
+4. Conexión del buzzer.
+* La pata positiva del buzzer se conecta a la líne ade tierra
+* La pata negativa al pin 8 de la placa mega.
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.38.40.png?raw=true)
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220712.jpg?raw=true)
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220718.jpg?raw=true)
+5. Conexión del led RGB y de la fotoresistencia.
+
+6. Conexión del potenciómetro.
 
 Despacito y con buena letra, que es fácil liarla.
 1. Led rojo
