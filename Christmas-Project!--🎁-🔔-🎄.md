@@ -26,21 +26,27 @@ Este proyecto tiene luz ambiental. No te cuento más porque, una imagen vale má
 # Material necesario
 * Ordenador
 * Protoboard
-* 4 leds colores //o los que te apetezcan
+* 8 leds colores //o los que te apetezcan
 * 1 botón
 * Led RGB
 * Servomotor
 * Sensor HSR04
 * Fotoresistencia
 * Resistencia de 10 kΩ
-*  resistencias de 330 Ω
+* Resistencias de 330 Ω
+* Resistencia de 100 kΩ
+* Potenciómetro
 * Buzzer
 * Arduino
 * Cables
+* Corcho
+* Legos navideños
+* Pintura
 
 # Montaje
-El montaje general se puede ver en la imagen inferior, aunque como puede que no se entienda exactamente, lo voy a especificar a continuación.
-1. Conexión de los leds y el pulsador.
+El montaje general se puede ver abajo del todo, aunque como puede que no se entienda exactamente, y son muchas cosas que conectar, vamos a ir por partes.
+
+### **1. Conexión de los leds y el pulsador.**
 * Al cátodo de los 8 leds, (pata más corta), se conecta una resistencia de 330, y la otra pata de la resistencia a tierra.
 * El anódo de cada led se conecta a un pin de la placa mega(Yo he usado estos pines 13,11,10,9,7,6,5,4)
 * A una pata del botón se le conecta una resistencia de 10k, y la otra pata d ela resistencia se conecta a la línea de alimentación.
@@ -51,7 +57,7 @@ Se puede ver a continuación la conexión.
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.20.19.png?raw=true)
 
-2. Conexión del servo.
+### **2. Conexión del servo.**
 * Cable negro a la línea de tierras.
 * Cable rojo a la línea de alimentación.
 * Cable naranja a un pin de la placa. 
@@ -60,7 +66,7 @@ _En tinkercad está cnectado a otro pin. Pero en mi proyecto lo he conectado al 
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.27.50.png?raw=true)
 
-3. Conexión del sensor de movimiento.
+### **3. Conexión del sensor de movimiento.**
 * La pata gnd, la conectamos a la línea de tierra. 
 * La pata Vcc se conecta a la línea de alimentación
 * La pata Trigger al pin 3 de la placa Mega.
@@ -68,13 +74,13 @@ _En tinkercad está cnectado a otro pin. Pero en mi proyecto lo he conectado al 
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.33.07.png?raw=true)
 
-4. Conexión del buzzer.
+### **4. Conexión del buzzer.**
 * La pata positiva del buzzer se conecta a la líne ade tierra
 * La pata negativa al pin 8 de la placa mega.
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.38.40.png?raw=true)
 
 
-5. Conexión del led RGB y de la fotoresistencia.
+### **5. Conexión del led RGB y de la fotoresistencia.**
 * Led RGB:
    * Cátodo a línea de tierra.
    * Pata Red a resistencia de 220, De resitencia hasta pin 14 de placa Mega.
@@ -86,7 +92,7 @@ _En tinkercad está cnectado a otro pin. Pero en mi proyecto lo he conectado al 
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2014.03.17.png?raw=true)
 
-6. Conexión del potenciómetro.
+### **6. Conexión del potenciómetro.**
 * Primera pata a la línea de alimentación.
 * Segunda pata a la entrada de la placa mega A1
 * Tercer pata a tierra
@@ -95,15 +101,17 @@ _En tinkercad está cnectado a otro pin. Pero en mi proyecto lo he conectado al 
 
 Ya hemos explicado cada conexión, ahora podemos ver una imagen de cómo hemos conexionado todo en la misma placa para nuestro proyecto. En la segunda imagen vemos el sensor de movimiento.
 
+* Visión general
+
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220712.jpg?raw=true)
 
+* Sensor movimiento
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220718.jpg?raw=true)
 
 Con estas conexiones hechas, ya tenemos todo listo en hardware para que funcione nuestro proyecto, ahora vamos al software.
 
 # Código Arduino
-
 
 Vamos a empezar con el código, como siempre definimos las constantes que vamos a necesitar. Ojo, que son un puñado. 😂
 
@@ -249,7 +257,24 @@ void setup(void)
   }
  
 ```
-Vamos con la chicha en el void loop()
+Vamos con la chicha en el void loop().
+Lo primero leermos el valor del potenciometro, ya que segun estó activamos el sensor de movimiento y el led RGB, o no.
+Si el valor del potenciometro se encuentra entre 50 y 1024, comprobamos la luz ambiental. Si es mayor que 600 (el ambiente está oscuro), activamos el led rbg. Si no es así, apagamos el led RGB. 
+Hemos metido trazas en el código para leer potenciómetro y fotoresistencia. Tenemos varios casos:
+* Potenciómetro apagado (valores mayores de 0 a  y menores de 50 del potenciómetro)
+  * Led RGB -> APAGADO
+  * Sensor de movimiento -> APAGADO
+* Potenciómetro encendido (valores mayores de 50 y menores de 1024 del potenciómetro)
+  * Sensor de movimiento -> ENCENDIDO
+     * Luz ambiente entre valores de 0 y 600 (claridad, hay suficiente luz ambiente) -> Led RGB APAGADO
+
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2014.38.07.png?raw=true)
+
+     * Luz ambiente con valores mayores de 600 (oscuridad) -> Led RGB ENCENDIDO
+
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2014.39.32.png?raw=true)
+
+Independientemente del potenciómetro, leemos el pulsador, todo el rato, si alguien lo pulsa, se reproducen los tres villancicos seguidos. En caso contrario, no hace nada, a no ser que se encienda el potenciómetro.
 
 ```c++
 void loop(){
@@ -257,7 +282,8 @@ void loop(){
   valor = analogRead(A1);
  
  int ambientLight = analogRead(ldrPin);
-
+  Serial.print("La luz es = ");
+  Serial.println(ambientLight);
  if (valor > 50 && valor < 1024 ){
     mood.tick();
      if (ambientLight > 600){
