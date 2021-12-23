@@ -112,6 +112,12 @@ Ya hemos explicado cada conexión, ahora podemos ver una imagen de cómo hemos c
 
 Con estas conexiones hechas, ya tenemos todo listo en hardware para que funcione nuestro proyecto, ahora vamos al software.
 
+# Flujo
+
+En esta imagen se muestra el flujo del código.
+
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Documento%20sin%20ti%CC%81tulo(2)_page-0001.jpg?raw=true)
+
 # Código Arduino
 
 Vamos a empezar con el código, como siempre definimos las constantes que vamos a necesitar. Ojo, que son un puñado. 😂
@@ -269,6 +275,7 @@ Hemos metido trazas en el código para leer potenciómetro y fotoresistencia. Te
   * Sensor de movimiento -> ENCENDIDO
      * Luz ambiente entre valores de 0 y 600 (claridad, hay suficiente luz ambiente) -> Led RGB APAGADO
 
+
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2014.38.07.png?raw=true)
 
      * Luz ambiente con valores mayores de 600 (oscuridad) -> Led RGB ENCENDIDO
@@ -276,6 +283,7 @@ Hemos metido trazas en el código para leer potenciómetro y fotoresistencia. Te
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2014.39.32.png?raw=true)
 
 Independientemente del potenciómetro, leemos el pulsador, todo el rato, si alguien lo pulsa, se reproducen los tres villancicos seguidos. En caso contrario, no hace nada, a no ser que se encienda el potenciómetro.
+En cualquier caso en la sección de [flujo](#flujo) se puede consultar cómo funciona.
 
 ```c++
 void loop(){
@@ -309,21 +317,22 @@ void loop(){
     distance = (duration/2) / 29.1;
     // if distance less than 0.5 meter and more than 0 (0 or less means over range)
 
-
-    if (distance <= 20 && distance >= 0) {
+Serial.print("Distancia = ");
+  Serial.println(distance);
+    if (distance <= 30 && distance >= 0) {
      digitalWrite(buzzPin, HIGH);
      sing(1);
        digitalWrite(led[1], LOW);
        digitalWrite(led[3], LOW);
        digitalWrite(led[6], LOW);
        digitalWrite(led[4], LOW);
-    }else if  (distance <= 50 ){ 
+    }else if  (distance >= 31 && distance <= 60 ){ 
      sing(2); 
        digitalWrite(led[1], LOW);
        digitalWrite(led[3], LOW);
        digitalWrite(led[6], LOW);
        digitalWrite(led[4], LOW);
-    }else if (distance <= 65 ){
+    }else if (distance >= 61 && distance <= 100 ){
      sing(3); 
        digitalWrite(led[1], LOW);
        digitalWrite(led[3], LOW);
@@ -354,7 +363,8 @@ void loop(){
   }
 }
 ```
-lpkpknbkj
+En estos dos void, vois sing y void buzz, reproucimos las canciones, y en cada nota músical encendemos y apagamos los leds y movemos a santa. Así conseguimos que todo funcione al ritmo de la música.
+
 ```c++
 // Void de canciones
 void sing(int s) {
@@ -610,7 +620,12 @@ void loop(){
   valor = analogRead(A1);
  
  int ambientLight = analogRead(ldrPin);
-
+  Serial.print("La luz ambiente tiene un valor de = ");
+  Serial.println(ambientLight);
+    //Imprimimos por el monitor serie
+  Serial.print("El valor del potenciómetro es = ");
+  Serial.println(valor);
+  delay(100);
  if (valor > 50 && valor < 1024 ){
     mood.tick();
      if (ambientLight > 600){
@@ -620,10 +635,7 @@ void loop(){
     digitalWrite(greenPin, LOW);
     digitalWrite(bluePin, LOW);
  }
-  //Imprimimos por el monitor serie
-  Serial.print("El valor es = ");
-  Serial.println(valor);
-  delay(100);
+
     int duration, distance;
     // Output pulse with 1ms width on trigPin
     digitalWrite(trigPin, HIGH);
@@ -635,21 +647,22 @@ void loop(){
     distance = (duration/2) / 29.1;
     // if distance less than 0.5 meter and more than 0 (0 or less means over range)
 
-
-    if (distance <= 20 && distance >= 0) {
+  Serial.print("Distancia = ");
+  Serial.println(distance);
+    if (distance <= 30 && distance >= 0) {
      digitalWrite(buzzPin, HIGH);
      sing(1);
        digitalWrite(led[1], LOW);
        digitalWrite(led[3], LOW);
        digitalWrite(led[6], LOW);
        digitalWrite(led[4], LOW);
-    }else if  (distance <= 50 ){ 
+    }else if  (distance >= 31 && distance <= 60 ){ 
      sing(2); 
        digitalWrite(led[1], LOW);
        digitalWrite(led[3], LOW);
        digitalWrite(led[6], LOW);
        digitalWrite(led[4], LOW);
-    }else if (distance <= 65 ){
+    }else if (distance >= 61 && distance <= 100 ){
      sing(3); 
        digitalWrite(led[1], LOW);
        digitalWrite(led[3], LOW);
