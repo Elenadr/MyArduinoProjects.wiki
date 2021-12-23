@@ -41,6 +41,13 @@ Este proyecto tiene luz ambiental. No te cuento más porque, una imagen vale má
 # Montaje
 El montaje general se puede ver en la imagen inferior, aunque como puede que no se entienda exactamente, lo voy a especificar a continuación.
 
+Primero empezamos por lo básico montar el botón y los leds. Yo he usado 8 leds de distintos colores, 8 resistencias de 330, y cables.
+El cátodo de cada led está conectado con una resistencia a tierra. 
+Cada anodo va a un pin de nuestra placa mega. 
+
+En cuanto al pulsador. Se ha conectado un cable directamente a tierra. En otra pata, una resitencia de 10k, hasta la línea de alimentación de la placa, y por último un cable, en la misma para que la resistencia hasta el pin 12 de la placa mega.
+Se puede ver a continuación la conexión.
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.20.19.png?raw=true)
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220712.jpg?raw=true)
 
