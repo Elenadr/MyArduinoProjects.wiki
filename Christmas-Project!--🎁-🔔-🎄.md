@@ -279,7 +279,7 @@ Hemos metido trazas en el código para leer potenciómetro y fotoresistencia. Te
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2014.38.07.png?raw=true)
 
-     * Luz ambiente con valores mayores de 600 (oscuridad) -> Led RGB ENCENDIDO
+* Luz ambiente con valores mayores de 600 (oscuridad) -> Led RGB ENCENDIDO
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2014.39.32.png?raw=true)
 
