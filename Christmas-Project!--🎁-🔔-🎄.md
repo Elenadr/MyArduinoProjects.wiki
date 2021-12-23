@@ -5,6 +5,7 @@ Actually is almost finished, I have to complete the documentation.
 * [Objetivo](#objetivo)  
 * [Material necesario](#material-necesario)  
 * [Montaje](#montaje)  
+* [Flujo del código](#flujo)
 * [Código arduino](#código-arduino)  
 * [Ejemplo de funcionamiento](#ejemplo-de-funcionamiento)  
 * [Autor](#autor)
