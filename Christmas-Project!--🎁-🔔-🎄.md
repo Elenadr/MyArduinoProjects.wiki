@@ -1,5 +1,4 @@
 ¡Feliz Navidad! 🎁 🔔 🎄
-Actually is almost finished, I have to complete the documentation.
 
 # Índice de contenidos 
 * [Objetivo](#objetivo)  
@@ -813,9 +812,9 @@ Por último unas fotos para personalizarlo.
 ¡¡Ya tenemos nuestro proyecto navideñooo!!
 
 # Ejemplo de Funcionamiento
-Aquí podemos ver cómo funciona. Con videos de youtube además de la explicación detallada del conexionado de cables.
+Aquí podemos ver cómo funciona. ¡Pincha la imagen y viaja a youtube para empaparte de espíritu navideño!
 
-[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220648.jpg?raw=true](https://youtu.be/mSPG6uCfqnE))
+[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Video%202021-12-08%20at%2019.36.47.gif?raw=true](https://youtu.be/xtdYLJcDlGM))
 
 [explic](https://youtu.be/mSPG6uCfqnE)
 
