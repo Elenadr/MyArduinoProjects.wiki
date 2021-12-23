@@ -77,6 +77,8 @@ _En tinkercad está cnectado a otro pin. Pero en mi proyecto lo he conectado al 
 ### **4. Conexión del buzzer.**
 * La pata positiva del buzzer se conecta a la líne ade tierra
 * La pata negativa al pin 8 de la placa mega.
+
+
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.38.40.png?raw=true)
 
 
