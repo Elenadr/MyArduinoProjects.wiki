@@ -49,6 +49,15 @@ En cuanto al pulsador. Se ha conectado un cable directamente a tierra. En otra p
 Se puede ver a continuación la conexión.
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.20.19.png?raw=true)
 
+En cuando a la conexión del servo, es sencilla. Cable negro a la línea de tierras, cable rojo a la línea de alimentación, cable naranja a un pin d ela placa. En tinkercad está cnectado a otro pin. Pero en mi proyecto lo he conectado al pin 17.
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.27.50.png?raw=true)
+
+Conexión del sensor de movimiento.
+* La pata gnd, la conectamos a la línea de tierra. 
+* La pata Vcc se conecta a la línea de alimentación
+* La pata Trigger al pin 3 de la placa Mega.
+* La pata Echo, al pin 2 de la placa Mega.
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/Captura%20de%20pantalla%202021-12-23%20a%20las%2013.33.07.png?raw=true)
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220712.jpg?raw=true)
 
 ![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220718.jpg?raw=true)
