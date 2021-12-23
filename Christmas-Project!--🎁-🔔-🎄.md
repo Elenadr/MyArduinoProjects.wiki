@@ -814,13 +814,11 @@ Por último unas fotos para personalizarlo.
 # Ejemplo de Funcionamiento
 Aquí podemos ver cómo funciona. ¡Pincha la imagen y viaja a youtube para empaparte de espíritu navideño!
 
-[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Video%202021-12-08%20at%2019.36.47.gif?raw=true](https://youtu.be/xtdYLJcDlGM))
-
 
 [![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Sensor_buzz/WhatsApp%20Video%202021-12-08%20at%2019.36.47.gif?raw=true)](https://youtu.be/mSPG6uCfqnE)
 
-
-[explic](https://youtu.be/mSPG6uCfqnE)
+Aquí te explico cómo he hecho todas las conexiones. ¡Pincha la imagen y viaja a youtube!
+[![youtube](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220817.jpg?raw=true)](https://youtu.be/UKbrxsif0GM)
 
 # Autor
 * [Elena María del Río](https://github.com/Elenadr)
