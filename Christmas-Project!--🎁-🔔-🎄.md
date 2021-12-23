@@ -21,7 +21,7 @@ Este proyecto, tiene un bailarín, que es Santa Clauss.
 Este proyecto tiene luz ambiental. No te cuento más porque, una imagen vale más que mil palabras, y un video, vale aún más. 
 ✨✨Que empiece la magia ✨✨ 
 
-![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220737.jpg?raw=true)
+![](https://github.com/Elenadr/MyArduinoProjects/blob/main/Christmas_Project/IMG_20211214_220752.jpg?raw=true)
 
 # Material necesario
 * Ordenador
